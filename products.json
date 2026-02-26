@@ -1,0 +1,22 @@
+{
+  "solutions": {
+    "drainage": {
+      "productOptions": [
+        {
+          "name": "Standard drain system",
+          "spacingRule": "Follow perimeter runs; avoid door thresholds",
+          "notes": "Confirm discharge route + obstructions."
+        }
+      ]
+    },
+    "encap": {
+      "productOptions": [
+        {
+          "name": "Vapor barrier",
+          "spacingRule": "Overlap seams + seal penetrations",
+          "notes": "Quantity based on area. Add waste factor if needed."
+        }
+      ]
+    }
+  }
+}

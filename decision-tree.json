@@ -1,0 +1,234 @@
+{
+  "version": "v2",
+  "questions": [
+    {
+      "id": "water_intrusion",
+      "text": "Any signs of active water intrusion?",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes",
+          "tags": [
+            "water_yes"
+          ]
+        },
+        {
+          "value": "no",
+          "label": "No",
+          "tags": [
+            "water_no"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "humidity_mold",
+      "text": "Musty smell / visible mold / high humidity?",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes",
+          "tags": [
+            "mold_yes"
+          ]
+        },
+        {
+          "value": "no",
+          "label": "No",
+          "tags": [
+            "mold_no"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structural",
+      "text": "Settlement / structural distress observed?",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes",
+          "tags": [
+            "struct_yes"
+          ]
+        },
+        {
+          "value": "no",
+          "label": "No",
+          "tags": [
+            "struct_no"
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "ifAllTags": [
+        "water_yes"
+      ],
+      "then": {
+        "addNotesToSolution": "drainage",
+        "note": "Verify discharge route and note obstructions."
+      }
+    },
+    {
+      "ifAllTags": [
+        "mold_yes"
+      ],
+      "then": {
+        "addNotesToSolution": "dehu",
+        "note": "Capture baseline RH outside + inside; set target RH."
+      }
+    },
+    {
+      "ifAllTags": [
+        "struct_yes"
+      ],
+      "then": {
+        "addNotesToSolution": "supports",
+        "note": "Document beam spans + elevation points; photo distress indicators."
+      }
+    }
+  ],
+  "solutions": [
+    {
+      "id": "drainage",
+      "name": "Interior Drainage",
+      "tags": [
+        "water_yes"
+      ],
+      "flightPlanUnits": [
+        "LF",
+        "EA"
+      ],
+      "defaults": {
+        "flightPlan": [
+          {
+            "item": "Interior drain",
+            "unit": "LF",
+            "qty": 0,
+            "notes": "",
+            "arcsiteObject": ""
+          },
+          {
+            "item": "Outlets / cleanouts",
+            "unit": "EA",
+            "qty": 0,
+            "notes": "",
+            "arcsiteObject": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "sump",
+      "name": "Sump Pump",
+      "tags": [
+        "water_yes"
+      ],
+      "flightPlanUnits": [
+        "EA"
+      ],
+      "defaults": {
+        "flightPlan": [
+          {
+            "item": "Sump basin + pump",
+            "unit": "EA",
+            "qty": 1,
+            "notes": "",
+            "arcsiteObject": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "encap",
+      "name": "Encapsulation",
+      "tags": [
+        "mold_yes",
+        "water_yes"
+      ],
+      "flightPlanUnits": [
+        "SF",
+        "EA"
+      ],
+      "defaults": {
+        "flightPlan": [
+          {
+            "item": "Vapor barrier",
+            "unit": "SF",
+            "qty": 0,
+            "notes": "",
+            "arcsiteObject": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "dehu",
+      "name": "Dehumidifier",
+      "tags": [
+        "mold_yes"
+      ],
+      "flightPlanUnits": [
+        "EA"
+      ],
+      "defaults": {
+        "flightPlan": [
+          {
+            "item": "Dehumidifier",
+            "unit": "EA",
+            "qty": 1,
+            "notes": "",
+            "arcsiteObject": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "supports",
+      "name": "Support Posts / Jacks",
+      "tags": [
+        "struct_yes"
+      ],
+      "flightPlanUnits": [
+        "EA",
+        "LF"
+      ],
+      "defaults": {
+        "flightPlan": [
+          {
+            "item": "Support post",
+            "unit": "EA",
+            "qty": 0,
+            "notes": "",
+            "arcsiteObject": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "wall_liner",
+      "name": "Wall Liner",
+      "tags": [
+        "water_yes",
+        "mold_yes"
+      ],
+      "flightPlanUnits": [
+        "SF"
+      ],
+      "defaults": {
+        "flightPlan": [
+          {
+            "item": "Wall liner",
+            "unit": "SF",
+            "qty": 0,
+            "notes": "",
+            "arcsiteObject": ""
+          }
+        ]
+      }
+    }
+  ]
+}
